@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>冨高幸雄の詩文</title>
+<title>日本鉄スクラップ史探索　時に詩文とコラム｜冨高幸雄</title>
+<meta name="description" content="冨高幸雄（とみたか・ゆきを／富高幸雄）による日本鉄スクラップ（鉄屑）業界史の探索と、詩らしきものとコラム。『伊藤信治――戦時鉄屑統制・戦後鉄屑カルテル秘史』『ある日の便りに』などを、縦書きでページをめくって読めます。">
+<link rel="canonical" href="https://tomitaka-shibun.github.io/tomitaka-library/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="日本鉄スクラップ史探索　時に詩文とコラム">
+<meta property="og:description" content="冨高幸雄による日本鉄スクラップ業界史の探索と、詩らしきものとコラムを、縦書きでページをめくって読めます。">
+<meta property="og:url" content="https://tomitaka-shibun.github.io/tomitaka-library/">
+<meta property="og:locale" content="ja_JP">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"日本鉄スクラップ史探索　時に詩文とコラム","url":"https://tomitaka-shibun.github.io/tomitaka-library/","inLanguage":"ja","author":{"@type":"Person","name":"冨高幸雄","alternateName":["富高幸雄","とみたか ゆきを"],"birthDate":"1946-04","sameAs":["https://steelstory.jp/"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700;800&display=swap" rel="stylesheet">
@@ -44,6 +52,9 @@ button:disabled{opacity:.35;cursor:default}
 .sec span{font-size:14px;font-weight:400;color:var(--sub)}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:44px 36px}
 .card{display:block;color:inherit;text-decoration:none}
+.shnote{margin:-10px 0 22px;color:var(--sub);font-size:15px}
+.empty{margin:0;padding:22px 0;color:var(--sub);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center;font-size:15px}
+.shelf+.shelf{margin-top:clamp(40px,6vw,64px)}
 .cvw{position:relative;width:100%;aspect-ratio:1/1.42;container-type:inline-size;--pw:100cqw;--ph:142cqw;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
 .card:hover .cvw{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.08),0 16px 30px rgba(0,0,0,.12)}
 .card h3{margin:16px 0 2px;font-size:19px;line-height:1.45;font-weight:700}
@@ -94,7 +105,11 @@ button:disabled{opacity:.35;cursor:default}
 .body{flex:none;height:36.05em;overflow:hidden;writing-mode:vertical-rl;line-height:1.8;font-kerning:none;letter-spacing:0}
 .num{flex:none;height:2em;text-align:center;font-size:.75em;color:var(--sub);padding-top:.6em}
 .body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict}
-.body .gap{block-size:1.8em}
+.body .gap{block-size:.9em}   /* ← 連と連のあいだの空き（1.8emで1行分） */
+.body.imgp{writing-mode:horizontal-tb;display:flex;align-items:center;justify-content:center}
+.imgp figure{margin:0;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em}
+.imgp img{max-width:100%;max-height:calc(100% - 3.5em);object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.imgp figcaption{font-size:.8em;color:var(--sub);text-align:center;line-height:1.6}
 .body h1{font-size:1.2em;line-height:1.5;margin:0;margin-block:0 1.8em;font-weight:800}
 .body h2{font-size:1em;line-height:1.8;margin:0;font-weight:700}
 .body .sub{color:var(--sub);margin-block-end:1.8em}
@@ -147,12 +162,11 @@ button:disabled{opacity:.35;cursor:default}
 <div id="lib" hidden>
  <header class="site"><div class="in">
   <a class="nm" href="#shelf" id="libName"></a>
-  <nav aria-label="メニュー"><a href="#shelf">本棚</a><a href="#about">著者について</a><a id="wpLink" target="_blank" rel="noopener">書く・直す</a></nav>
+  <nav aria-label="メニュー"><a href="#shelf">本棚</a><a href="#about">著者について</a></nav>
  </div></header>
  <main class="in">
-  <section class="lead"><h1 id="libTitle"></h1><p>これまでに書いた本を、紙の本と同じ縦書きで、ページをめくって読めます。</p></section>
-  <h2 class="sec" id="shelf">本棚<span id="count"></span></h2>
-  <ul class="grid" id="grid"></ul>
+  <section class="lead"><h1 id="libTitle"></h1><p>鉄屑（鉄スクラップ）業界の歴史をたずねる本と、折々の詩らしきものとコラムを、紙の本と同じ縦書きで、ページをめくって読めます。著者　冨高幸雄</p></section>
+  <div id="shelf"></div>
   <section id="about">
    <h2 class="sec" style="margin-top:0">著者について</h2>
    <dl>
@@ -165,7 +179,7 @@ button:disabled{opacity:.35;cursor:default}
    </dl>
   </section>
  </main>
- <footer class="foot"><div class="in"><span id="copy"></span><a id="wpLink2" target="_blank" rel="noopener">作品を書く・直す（WordPress）</a></div></footer>
+ <footer class="foot"><div class="in"><span id="copy"></span><span>本の追加・修正は Word の原稿から行います</span></div></footer>
 </div>
 
 <div id="reader" hidden>
@@ -213,10 +227,12 @@ button:disabled{opacity:.35;cursor:default}
 </template>
 
 <script src="library.js"></script>
-<script src="wp.js"></script>
 <script>
 {
 const LIB = window.LIBRARY;
+// ===== ツマミ（ここの数字を変えると本の組み方が変わる） =====
+const LINES_PER_PAGE = 18;        // ← 1ページの行数。14行の詩＋題＋連の区切りが1ページに収まる数
+const NEW_PAGE_PER_WORK = true;   // ← true＝日付つきの作品（詩やコラム）を毎回新しいページから始める
 const $ = id => document.getElementById(id);
 const book = $('book'), mbody = $('mbody'), range = $('range'), pn = $('pn');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -231,20 +247,22 @@ $('libName').textContent = LIB.name; $('libTitle').textContent = LIB.name;
 function coverHTML(b){
  const art = $(b.art === 'mountains' ? 'artMountains' : b.art === 'cloth' ? 'artCloth' : 'artPlain').innerHTML;
  if (b.coverStyle === 'center') return `<div class="page cover" style="--cv:${esc(b.cover)}">${art}<div class="cvc"><h3>${esc(b.title)}</h3><i></i><div>${esc(b.subtitle || '')}</div></div></div>`;
- return `<div class="page cover" style="--cv:${esc(b.cover || '#f6f1e4')}">${art}<div class="cv"><h3>${esc(b.title).replace(/　+/g, '<br>')}</h3>${b.subtitle ? `<div class="s">${esc(b.subtitle)}</div>` : ''}${b.edition ? `<div class="v">${esc(b.edition)}</div>` : ''}<div class="a">${esc(b.author || LIB.author)}<i>幸</i></div></div></div>`;
+ return `<div class="page cover" style="--cv:${esc(b.cover || '#f6f1e4')}">${art}<div class="cv"><h3>${esc(b.coverTitle || b.title).replace(/　+/g, '<br>')}</h3>${b.subtitle ? `<div class="s">${esc(b.subtitle)}</div>` : ''}${b.edition ? `<div class="v">${esc(b.edition)}</div>` : ''}<div class="a">${esc(b.author || LIB.author)}<i>幸</i></div></div></div>`;
 }
 
 // ---------- 図書館 ----------
 function showLibrary(){
  $('reader').hidden = true; $('lib').hidden = false; meta = null;
  document.title = LIB.name;
- const wp = `${WP.site}/wp-admin/edit.php`;
- $('wpLink').href = $('wpLink2').href = wp;
  $('copy').textContent = '© ' + LIB.author.replace(/\s|　/g, '');
- $('count').textContent = `${LIB.books.length}冊`;
- $('grid').innerHTML = LIB.books.map(b => {
+ // 本棚は段ごと（詩文／鉄スクラップ伝）に並べる。段の名前と順番は library.js の shelves
+ const card = b => {
   const going = store.get('anchor-' + b.id);
-  return `<li><a class="card" href="#${b.id}"><div class="cvw">${coverHTML(b)}</div><h3>${esc(b.title)}</h3><p class="sub">${esc([b.subtitle, b.edition, b.year].filter(Boolean).join('　'))}</p>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}<span class="read">${going ? '続きから読む' : '読む'}</span></a></li>`;
+  return `<li><a class="card" href="#${b.id}"><div class="cvw">${coverHTML(b)}</div><h3>${esc(b.title)}</h3><p class="sub">${esc([b.coverTitle ? '' : b.subtitle, b.edition, b.year].filter(Boolean).join('　'))}</p>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}<span class="read">${going ? '続きから読む' : '読む'}</span></a></li>`;
+ };
+ $('shelf').innerHTML = LIB.shelves.map(sh => {
+  const list = LIB.books.filter(b => b.shelf === sh.name);
+  return `<section class="shelf"><h2 class="sec">${esc(sh.name)}<span>${list.length ? list.length + '冊' : ''}</span></h2>${sh.note ? `<p class="shnote">${esc(sh.note)}</p>` : ''}${list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<p class="empty">${esc(sh.empty || '準備中です。')}</p>`}</section>`;
  }).join('');
  const h = location.hash.slice(1);
  if (h === 'about' || h === 'shelf') requestAnimationFrame(() => $(h).scrollIntoView());
@@ -252,31 +270,8 @@ function showLibrary(){
 
 // ---------- 本 ----------
 const loaded = {};
-// 本を読む。live の本は、WordPressの投稿からVer・3より後の作品を読み込む（読めないときは控えのファイル）
-async function loadBook(b){
- if (b.wp && b.wp.id) return loaded['wp-' + b.id] ||= (async () => {
-  try {
-   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 10000);
-   const q = b.wp.password ? '&password=' + encodeURIComponent(b.wp.password) : '';
-   const r = await fetch(`${WP.site}/wp-json/wp/v2/posts/${b.wp.id}?_fields=content${q}`, {signal: ctl.signal, cache: 'no-store'});
-   clearTimeout(tm);
-   if (r.ok){ const j = await r.json(); const bl = WP.bookBlocks(j.content.rendered || ''); if (bl.length > 10) return {blocks: bl}; }
-  } catch(e){}
-  await loadFile(b); return window.BOOK_DATA[b.id];   // WordPressが読めないときは控えのファイル
- })();
- if (!b.live) { await loadFile(b); return window.BOOK_DATA[b.id]; }
- return loaded['live-' + b.id] ||= (async () => {
-  let blocks = null;
-  try {
-   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
-   const r = await fetch(`${WP.site}/wp-json/wp/v2/posts/${WP.postId}?_fields=modified,content`, {signal: ctl.signal, cache: 'no-store'});
-   clearTimeout(tm);
-   if (r.ok){ const j = await r.json(); const f = WP.toBlocks(j.content.rendered, WP.after); if (f.length) blocks = f; }
-  } catch(e){}
-  if (!blocks){ await loadFile(b); blocks = window.BOOK_DATA[b.id].blocks; }
-  return {blocks: [['h1', b.heading || b.title], ...blocks]};
- })();
-}
+// 本を読む：本のデータ（books/〇〇.js）を読み込むだけ。WordPressには頼らない
+async function loadBook(b){ await loadFile(b); return window.BOOK_DATA[b.id]; }
 function loadFile(b){
  if (window.BOOK_DATA && window.BOOK_DATA[b.id]) return Promise.resolve(window.BOOK_DATA[b.id]);
  return loaded['f-' + b.id] ||= new Promise((ok, ng) => {
@@ -318,6 +313,8 @@ function paginate(){
  for (let bi = 0; bi < blocks.length; bi++){
   const [t, s] = blocks[bi];
   if (t === 'toc'){ flush(); pages.push({toc:true, sec:'目次', start:[bi,0]}); continue; }
+  if (t === 'img'){ flush(); pages.push({img:s, cap:blocks[bi][2] || '', sec, start:[bi,0]}); continue; }   // 絵は1ページまるごと
+  if (t === 'h2' && NEW_PAGE_PER_WORK && /[0-9０-９]日/.test(s) && !empty()){ flush(); open(bi, 0); }   // 日付つきの作品は新しいページから
   if (t === 'h1'){ flush(); sec = s; open(bi, 0); toc.push({lv:1, text:s, page:pages.length}); }
   if (!cur) open(bi, 0);
   if (t === 'gap' && empty()) continue;
@@ -358,6 +355,7 @@ function pageHTML(k){
  const p = pages[k];
  if (!p) return '<div class="page blank"></div>';
  if (p.cover) return coverHTML(meta);
+ if (p.img) return `<div class="page"><div class="run">${esc(p.sec || meta.title)}</div><div class="body imgp"><figure><img src="${esc(p.img)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure></div><div class="num">${k+1}</div></div>`;
  let inner = p.html;
  if (p.toc) inner = `<div class="toc"><h1>目次</h1>${toc.filter(x => x.lv === 1).map(x => `<a href="#${meta.id}-p${x.page+1}" data-goto="${x.page}"><span>${fmt(x.text)}</span><span>${fmt(String(x.page+1))}</span></a>`).join('')}</div>`;
  return `<div class="page"><div class="run">${esc(p.sec || meta.title)}</div><div class="body">${inner}</div><div class="num">${k+1}</div></div>`;
@@ -470,10 +468,11 @@ function layout(){
  spread = innerWidth >= 900;
  // 印刷版と同じ版面：10ポイント・1行36字×15行。画面に合わせて全体を拡大縮小する
  // ページ幅 = 15行×1.8 + 左右の余白3字ずつ = 33字、高さ = 36字 + 柱・ノンブル・余白 ≒ 44.5字
- const fs = Math.floor(Math.min(H / 44.6, (spread ? W / 2 : W) / 33) * 10) / 10;
+ const PW = LINES_PER_PAGE * 1.8 + 6;   // ページの横幅（字数）＝行数×行間＋左右の余白
+ const fs = Math.floor(Math.min(H / 44.6, (spread ? W / 2 : W) / PW) * 10) / 10;
  const r = document.documentElement.style;
  r.setProperty('--fs', fs + 'px');
- r.setProperty('--pw', (fs * 33).toFixed(1) + 'px'); r.setProperty('--ph', (fs * 44.6).toFixed(1) + 'px');
+ r.setProperty('--pw', (fs * PW).toFixed(1) + 'px'); r.setProperty('--ph', (fs * 44.6).toFixed(1) + 'px');
 }
 function findAnchor(a){
  if (!a) return 0;
