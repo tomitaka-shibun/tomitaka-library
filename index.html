@@ -106,7 +106,7 @@ button:disabled{opacity:.35;cursor:default}
 .single .slot .page{border-radius:4px;background:linear-gradient(to left,rgba(60,45,20,.12),rgba(60,45,20,0) 4%),var(--paper)}
 .page.blank{background:var(--paper2)!important}
 .run{flex:none;height:2.2em;font-size:.75em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line);margin-bottom:1.2em;text-align:right}
-.body{flex:none;height:36.05em;overflow:hidden;writing-mode:vertical-rl;line-height:1.8;font-kerning:none;letter-spacing:0}
+.body{flex:none;height:calc(var(--cpl,40)*1em + .05em);overflow:hidden;writing-mode:vertical-rl;line-height:1.8;font-kerning:none;letter-spacing:0}
 .num{flex:none;height:2em;text-align:center;font-size:.75em;color:var(--sub);padding-top:.6em}
 .body p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict}
 .body .gap{block-size:.9em}   /* ← 連と連のあいだの空き（1.8emで1行分） */
@@ -116,6 +116,7 @@ button:disabled{opacity:.35;cursor:default}
 .imgp figcaption{font-size:.8em;color:var(--sub);text-align:center;line-height:1.6}
 .body h1{font-size:1.2em;line-height:1.5;margin:0;margin-block:0 1.8em;font-weight:800}
 .body h2{font-size:1em;line-height:1.8;margin:0;font-weight:700}
+.body h1,.body h2{white-space:pre-wrap}   /* ← 見出しの中の空白（字下げや字あけ）を原稿どおりに出す */
 .body .sub{color:var(--sub);margin-block-end:1.8em}
 .cover{font-size:inherit}
 .toc a{display:flex;justify-content:space-between;gap:1em;color:inherit;text-decoration:none;line-height:1.75}
@@ -235,7 +236,8 @@ button:disabled{opacity:.35;cursor:default}
 {
 const LIB = window.LIBRARY;
 // ===== ツマミ（ここの数字を変えると本の組み方が変わる） =====
-const LINES_PER_PAGE = 18;        // ← 1ページの行数。14行の詩＋題＋連の区切りが1ページに収まる数
+const LINES_PER_PAGE = 17;        // ← 1ページの行数（今は17行）
+const CHARS_PER_LINE = 40;        // ← 1行の字数（今は40字）。全部の本で同じになる
 const NEW_PAGE_PER_WORK = true;   // ← true＝日付つきの作品（詩やコラム）を毎回新しいページから始める
 const $ = id => document.getElementById(id);
 const book = $('book'), mbody = $('mbody'), range = $('range'), pn = $('pn');
@@ -375,6 +377,8 @@ function paginate(){
    if (t === 'p' || t === 'sub'){
     let lo = 0, hi = piece.length;
     while (lo < hi){ const m = (lo + hi + 1) >> 1; el.innerHTML = fmt(piece.slice(0, m)); if (fits()) lo = m; else hi = m - 1; }
+    // 句読点・閉じかっこが次のページの頭に来ないよう、前の字ごと次へ送る（禁則）
+    while (lo > 1 && lo < piece.length && /[、。，．）」』】〕！？ー…]/.test(piece[lo])) lo--;
     if (lo > 0){
      el.innerHTML = fmt(piece.slice(0, lo)); flush(); off += lo; open(bi, off);
      if (/^[\s　]*$/.test(s.slice(off))) break;
@@ -506,13 +510,14 @@ function turn(dir){
 function layout(){
  const st = $('stage'), W = st.clientWidth - 24, H = st.clientHeight - 44;
  spread = innerWidth >= 900;
- // 印刷版と同じ版面：10ポイント・1行36字×15行。画面に合わせて全体を拡大縮小する
- // ページ幅 = 15行×1.8 + 左右の余白3字ずつ = 33字、高さ = 36字 + 柱・ノンブル・余白 ≒ 44.5字
- const PW = LINES_PER_PAGE * 1.8 + 6;   // ページの横幅（字数）＝行数×行間＋左右の余白
- const fs = Math.floor(Math.min(H / 44.6, (spread ? W / 2 : W) / PW) * 10) / 10;
+ // 版面：1行 CHARS_PER_LINE 字 × LINES_PER_PAGE 行。画面に合わせて全体を拡大縮小する
+ // ページ幅 = 行数×1.8 + 左右の余白3字ずつ、高さ = 1行の字数 + 柱・ノンブル・余白 8.6字
+ const PW = LINES_PER_PAGE * 1.8 + 6;   // ページの横幅（字数）
+ const PH = CHARS_PER_LINE + 8.6;       // ページの高さ（字数）
+ const fs = Math.floor(Math.min(H / PH, (spread ? W / 2 : W) / PW) * 10) / 10;
  const r = document.documentElement.style;
- r.setProperty('--fs', fs + 'px');
- r.setProperty('--pw', (fs * PW).toFixed(1) + 'px'); r.setProperty('--ph', (fs * 44.6).toFixed(1) + 'px');
+ r.setProperty('--fs', fs + 'px'); r.setProperty('--cpl', CHARS_PER_LINE);
+ r.setProperty('--pw', (fs * PW).toFixed(1) + 'px'); r.setProperty('--ph', (fs * PH).toFixed(1) + 'px');
 }
 function findAnchor(a){
  if (!a) return 0;
