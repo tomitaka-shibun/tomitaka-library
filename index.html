@@ -66,6 +66,7 @@ button:disabled{opacity:.35;cursor:default}
 #about dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px;max-width:44em}
 #about dt{color:var(--sub);white-space:nowrap}
 #about dd{margin:0}
+#about .nw{display:inline-block} /* ← 途中で改行させたくないひとかたまり */
 .foot{margin-top:auto;border-top:1px solid var(--line);background:var(--white)}
 .foot .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--sub)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.card h3{font-size:17px}.card .note{display:none}#about dl{grid-template-columns:minmax(0,1fr)}#about dt{margin-top:8px}}
@@ -174,8 +175,8 @@ button:disabled{opacity:.35;cursor:default}
     <dt>冨高幸雄</dt><dd>とみたか　ゆきを</dd>
     <dt>1946年4月</dt><dd>兵庫県西宮市に生まれる</dd>
     <dt>1969年3月</dt><dd>関西大学法学部卒業</dd>
-    <dt>1970年</dt><dd>日刊市况通信社入社。1998年取締役編集長、2013年12月末退社</dd>
-    <dt>2014年1月</dt><dd>スチール・ストーリーＪＡＰＡＮ取締役社長。鉄スクラップ業界史の執筆のかたわら、関係各社の社史を編纂</dd>
+    <dt>1970年</dt><dd><span class="nw">日刊市况通信社入社。</span><span class="nw">1998年取締役編集長、</span><span class="nw">2013年12月末退社</span></dd>
+    <dt>2014年1月</dt><dd><span class="nw">スチール・ストーリーＪＡＰＡＮ取締役社長。</span><br><span class="nw">鉄スクラップ業界史の執筆のかたわら、</span><span class="nw">関係各社の社史を編纂</span></dd>
     <dt>ホームページ</dt><dd><a href="https://steelstory.jp/" target="_blank" rel="noopener">スチールストーリーＪＡＰＡＮ</a></dd>
    </dl>
   </section>
