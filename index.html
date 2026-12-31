@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日本鉄スクラップ史探索　時に詩文とコラム｜冨高幸雄</title>
-<meta name="description" content="冨高幸雄（とみたか・ゆきを／富高幸雄）による日本鉄スクラップ（鉄屑）業界史の探索と、詩らしきものとコラム。『伊藤信治――戦時鉄屑統制・戦後鉄屑カルテル秘史』『ある日の便りに』などを、縦書きでページをめくって読めます。">
+<meta name="description" content="冨高幸雄（とみたか・ゆきを／富高幸雄）による日本鉄スクラップ（鉄屑）業界史の探索と、詩らしきものとコラム。『伊藤信治――戦時鉄屑統制・戦後鉄屑カルテル秘史』『ある日の便りに』などを、縦書きでページをめくって読める。">
 <meta name="google-site-verification" content="azHniLq4JfU3o7GRDQ1sPV2UUpPHkHzcFeXonT2AS7c">
 <link rel="canonical" href="https://tomitaka-shibun.github.io/tomitaka-library/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="日本鉄スクラップ史探索　時に詩文とコラム">
-<meta property="og:description" content="冨高幸雄による日本鉄スクラップ業界史の探索と、詩らしきものとコラムを、縦書きでページをめくって読めます。">
+<meta property="og:description" content="冨高幸雄による日本鉄スクラップ業界史の探索と、詩らしきものとコラムを、縦書きでページをめくって読める。">
 <meta property="og:url" content="https://tomitaka-shibun.github.io/tomitaka-library/">
 <meta property="og:locale" content="ja_JP">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"日本鉄スクラップ史探索　時に詩文とコラム","url":"https://tomitaka-shibun.github.io/tomitaka-library/","inLanguage":"ja","author":{"@type":"Person","name":"冨高幸雄","alternateName":["富高幸雄","とみたか ゆきを"],"birthDate":"1946-04","sameAs":["https://steelstory.jp/"]}}</script>
@@ -150,7 +150,7 @@ button:disabled{opacity:.35;cursor:default}
 .sheet li.h2 a{padding-left:34px;font-size:15px}
 .sheet li a span:last-child{color:var(--sub);white-space:nowrap;font-size:14px}
 .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;color:var(--sub);pointer-events:none}
-#reader.loading .stage::after{content:"本をひらいています…";position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
+#reader.loading .stage::after{content:"本をひらいている…";position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
 @media(max-width:700px){
  #lib{grid-template-columns:minmax(0,1fr);gap:28px}
  .libname{order:-1;font-size:34px;letter-spacing:.06em;display:block}
@@ -170,7 +170,7 @@ button:disabled{opacity:.35;cursor:default}
   <nav aria-label="メニュー"><a href="#shelf">本棚</a><a href="#about">著者について</a></nav>
  </div></header>
  <main class="in">
-  <section class="lead"><h1 id="libTitle"></h1><p>鉄屑（鉄スクラップ）業界の歴史をたずねる本と、折々の詩らしきものとコラムを、紙の本と同じ縦書きで、ページをめくって読めます。著者　冨高幸雄</p></section>
+  <section class="lead"><h1 id="libTitle"></h1><p>鉄屑（鉄スクラップ）業界の歴史をたずねる本と、折々の詩らしきものとコラムを、紙の本と同じ縦書きで、ページをめくって読める。著者　冨高幸雄</p></section>
   <div id="shelf"></div>
   <section id="about">
    <h2 class="sec" style="margin-top:0">著者について</h2>
@@ -184,7 +184,7 @@ button:disabled{opacity:.35;cursor:default}
    </dl>
   </section>
  </main>
- <footer class="foot"><div class="in"><span id="copy"></span><span>本の追加・修正は Word の原稿から行います</span></div></footer>
+ <footer class="foot"><div class="in"><span id="copy"></span><span>本の追加・修正は Word の原稿から行う</span></div></footer>
 </div>
 
 <div id="reader" hidden>
@@ -194,7 +194,7 @@ button:disabled{opacity:.35;cursor:default}
    <button id="tocBtn" aria-haspopup="dialog">目次</button>
   </div>
  </div>
- <div class="stage" id="stage"><div class="book" id="book"></div><div class="book" id="ghost" hidden aria-hidden="true"></div><div class="hint" id="hint">ページの左側を押すと次へ、右側を押すと前へ戻ります</div></div>
+ <div class="stage" id="stage"><div class="book" id="book"></div><div class="book" id="ghost" hidden aria-hidden="true"></div><div class="hint" id="hint">ページの左側を押すと次へ、右側を押すと前へ戻る</div></div>
  <div class="bottom">
   <button id="next" aria-label="次のページ">‹ 次へ</button>
   <input id="range" type="range" dir="rtl" min="1" max="1" value="1" aria-label="ページを選ぶ">
@@ -303,7 +303,7 @@ function showLibrary(){
  };
  $('shelf').innerHTML = LIB.shelves.map(sh => {
   const list = LIB.books.filter(b => b.shelf === sh.name);
-  return `<section class="shelf"><h2 class="sec">${esc(sh.name)}<span>${list.length ? list.length + '冊' : ''}</span></h2>${sh.note ? `<p class="shnote">${esc(sh.note)}</p>` : ''}${list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<p class="empty">${esc(sh.empty || '準備中です。')}</p>`}</section>`;
+  return `<section class="shelf"><h2 class="sec">${esc(sh.name)}<span>${list.length ? list.length + '冊' : ''}</span></h2>${sh.note ? `<p class="shnote">${esc(sh.note)}</p>` : ''}${list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<p class="empty">${esc(sh.empty || '準備中。')}</p>`}</section>`;
  }).join('');
  phrasify($('shelf'));
  const h = location.hash.slice(1);
