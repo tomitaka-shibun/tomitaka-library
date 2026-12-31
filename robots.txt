@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tomitaka-shibun.github.io/tomitaka-library/sitemap.xml
