@@ -260,10 +260,10 @@ function phrases(text){
   const join = prev != null && !/\s$/.test(prev) && !/^\s/.test(w) && (
    CLOSE.test(w) ||            // 句読点・閉じかっこは前にくっつける
    OPEN.test(prev) ||          // 開きかっこの直後はつなげる
-   DOT.test(prev) ||           // 「・」の前後はつなげる
+   (DOT.test(prev) && /[ァ-ヶーA-Za-zＡ-Ｚａ-ｚ]・$/.test(prev)) || // 「スチール・ストーリー」「Ver・1」の「・」はつなげる
    (KANA_TAIL.test(w) && !/[、。）」』]$/.test(prev)) || // 「の」「を」などのひらがなは前の言葉にくっつける
-   (DIGIT.test(prev) && /^[0-9０-９年月日歳回冊号巻代部章]/.test(w)) || // 数字と単位は離さない
-   ((prev + w).length <= 9 && /^[一-龠々]/.test(w) && (/[一-龠々ァ-ヶー]$/.test(prev) || /^[一-龠々]+[ぁ-ん]$/.test(prev))) // 「鉄屑」「業界」や「書き」「足す」のような続きの言葉は離さない
+   (DIGIT.test(prev) && /^[一-龠々ぁ-ん]/.test(w)) || // 数字と、そのあとの「年」「行」などは離さない
+   ((prev + w).length <= 10 && /^[一-龠々ァ-ヶ]/.test(w) && (/[一-龠々ァ-ヶー]$/.test(prev) || /^[一-龠々]+[ぁ-ん]$/.test(prev) && !/[のとにをがはでへもや]$/.test(prev) || /^[ぁ-ん]{2,}$/.test(prev))) // 「鉄屑」「業界」、「書き」「足す」、「わたる」「世間」のような続きの言葉は離さない
   );
   if (join) out[out.length - 1] += w; else out.push(w);
  }
