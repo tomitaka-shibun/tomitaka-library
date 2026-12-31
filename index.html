@@ -47,7 +47,7 @@ button:disabled{opacity:.35;cursor:default}
 .site nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:0 12px;min-height:44px;display:flex;align-items:center}
 .site nav a:hover{color:var(--accent);text-decoration:underline}
 .lead{padding:clamp(36px,6vw,72px) 0 clamp(20px,3vw,32px);border-bottom:1px solid var(--line)}
-.lead h1{margin:0;font-size:clamp(30px,4vw,42px);font-weight:700;letter-spacing:.1em;line-height:1.3}
+.lead h1{margin:0;font-size:clamp(24px,6.8vw,42px);font-weight:700;letter-spacing:.1em;line-height:1.3}
 .lead p{margin:12px 0 0;color:var(--sub);font-size:16px}
 .sec{display:flex;align-items:baseline;gap:12px;margin:clamp(28px,4vw,44px) 0 22px;font-size:20px;font-weight:700;letter-spacing:.06em}
 .sec span{font-size:14px;font-weight:400;color:var(--sub)}
@@ -65,6 +65,8 @@ button:disabled{opacity:.35;cursor:default}
 #about{margin-top:clamp(44px,6vw,72px);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line)}
 #about dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 18px;margin:0;font-size:15px;max-width:44em}
 #about dt{color:var(--sub);white-space:nowrap}
+/* 日本語の改行：言葉の切れ目（<wbr>の位置）でだけ折り返す。長すぎるときだけ途中で折る */
+.nm,.lead p,.lead h1,.card h3,.card .sub,.card .note,.shnote,.empty,#about dd,.foot,.sec{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 #about dd{margin:0}
 #about .nw{display:inline-block} /* ← 途中で改行させたくないひとかたまり */
 .foot{margin-top:auto;border-top:1px solid var(--line);background:var(--white)}
@@ -244,7 +246,42 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 let meta = null, blocks = [], pages = [], toc = [], spread = false, pos = 0, busy = false, anchor = null;
 
 document.title = LIB.name;
+
+// ── 日本語の文を「言葉のまとまり」に分けて、まとまりの切れ目でだけ改行させる ──
+// 例：「執筆のかたわら、」が「執筆のか／たわら」と切れないようにする
+const SEG = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('ja', {granularity:'word'}) : null;
+const OPEN = /[（「『【〔(［〈《]$/, CLOSE = /^[、。，．・）」』】〕)］〉》！？!?ー～〜…：:；;]/;
+const KANA_TAIL = /^[ぁ-ゖゝゞー]/, DIGIT = /[0-9０-９]$/, DOT = /[・]$/;
+function phrases(text){
+ if (!SEG) return [text];
+ const out = [];
+ for (const {segment:w} of SEG.segment(text)){
+  const prev = out[out.length - 1];
+  const join = prev != null && !/\s$/.test(prev) && !/^\s/.test(w) && (
+   CLOSE.test(w) ||            // 句読点・閉じかっこは前にくっつける
+   OPEN.test(prev) ||          // 開きかっこの直後はつなげる
+   DOT.test(prev) ||           // 「・」の前後はつなげる
+   (KANA_TAIL.test(w) && !/[、。）」』]$/.test(prev)) || // 「の」「を」などのひらがなは前の言葉にくっつける
+   (DIGIT.test(prev) && /^[0-9０-９年月日歳回冊号巻代部章]/.test(w)) || // 数字と単位は離さない
+   ((prev + w).length <= 9 && /^[一-龠々]/.test(w) && (/[一-龠々ァ-ヶー]$/.test(prev) || /^[一-龠々]+[ぁ-ん]$/.test(prev))) // 「鉄屑」「業界」や「書き」「足す」のような続きの言葉は離さない
+  );
+  if (join) out[out.length - 1] += w; else out.push(w);
+ }
+ return out;
+}
+function phrasify(root){
+ if (!SEG || !root) return;
+ const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+ const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+ for (const n of nodes){
+  if (!/[ぁ-んァ-ヶ一-龠]/.test(n.nodeValue) || n.parentElement.closest('.cvw')) continue;
+  const frag = document.createDocumentFragment();
+  phrases(n.nodeValue).forEach((p, i) => { if (i) frag.appendChild(document.createElement('wbr')); frag.appendChild(document.createTextNode(p)); });
+  n.replaceWith(frag);
+ }
+}
 $('libName').textContent = LIB.name; $('libTitle').textContent = LIB.name;
+document.querySelectorAll('#libName, .lead, #about dd, .foot').forEach(phrasify);
 
 function coverHTML(b){
  const art = $(b.art === 'mountains' ? 'artMountains' : b.art === 'cloth' ? 'artCloth' : 'artPlain').innerHTML;
@@ -266,6 +303,7 @@ function showLibrary(){
   const list = LIB.books.filter(b => b.shelf === sh.name);
   return `<section class="shelf"><h2 class="sec">${esc(sh.name)}<span>${list.length ? list.length + '冊' : ''}</span></h2>${sh.note ? `<p class="shnote">${esc(sh.note)}</p>` : ''}${list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<p class="empty">${esc(sh.empty || '準備中です。')}</p>`}</section>`;
  }).join('');
+ phrasify($('shelf'));
  const h = location.hash.slice(1);
  if (h === 'about' || h === 'shelf') requestAnimationFrame(() => $(h).scrollIntoView());
 }
