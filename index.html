@@ -240,7 +240,7 @@ button:disabled{opacity:.35;cursor:default}
 <svg viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="14" width="372" height="532" fill="none" stroke="rgba(0,0,0,.18)"/></svg>
 </template>
 
-<script>const BUILD = "20270101-2";   // ← サイトを更新するたびに変える。見る人のブラウザに古い本が残らないようにする番号
+<script>const BUILD = "20270101-3";   // ← サイトを更新するたびに変える。見る人のブラウザに古い本が残らないようにする番号
 document.write('<script src="library.js?v=' + BUILD + '"><\/script>');</script>
 <script>
 {
@@ -375,6 +375,7 @@ function paginate(){
  const onlyTitle = () => [...mbody.children].every(e => e.tagName === 'H1' || e.classList.contains('gap'));   // ページに大見出し（扉の題）しかないときは、次の作品を同じページに続ける
  for (let bi = 0; bi < blocks.length; bi++){
   const [t, s] = blocks[bi];
+  if (t === 'sec'){ sec = s; continue; }   // 見えない区切り：ページ上の柱（小さい見出し）の文字だけを変える
   if (t === 'toc'){ flush(); pages.push({toc:true, sec:'目次', start:[bi,0]}); continue; }
   if (t === 'img'){ flush(); pages.push({img:s, cap:blocks[bi][2] || '', sec, start:[bi,0]}); continue; }   // 絵は1ページまるごと
   if (t === 'h2' && NEW_PAGE_PER_WORK && /[0-9０-９]日/.test(s) && !empty() && !(onlyTitle() && wholeWorkFits(bi))){ flush(); open(bi, 0); }   // 日付つきの作品は新しいページから
