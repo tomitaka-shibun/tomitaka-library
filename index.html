@@ -116,7 +116,7 @@ button:disabled{opacity:.35;cursor:default}
 .imgp figure{margin:0;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em}
 .imgp img{max-width:100%;max-height:calc(100% - 3.5em);object-fit:contain;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .imgp figcaption{font-size:.8em;color:var(--sub);text-align:center;line-height:1.6}
-.body h1{font-size:1.2em;line-height:1.5;margin:0;margin-block:0 1.8em;font-weight:800}
+.body h1{font-size:1.2em;line-height:1.5;margin:0;margin-block:0 1.5em;font-weight:800}   /* 章の題のあとの空きはちょうど1行（1.5em×大きめの字＝本文の1行分） */
 .body h2{font-size:1em;line-height:1.8;margin:0;font-weight:700}
 .body h1,.body h2{white-space:pre-wrap}
 .body h2{margin-block-start:1.8em}   /* ← 小見出しの前の空き（1.8emで1行分） */
@@ -240,7 +240,7 @@ button:disabled{opacity:.35;cursor:default}
 <svg viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="14" width="372" height="532" fill="none" stroke="rgba(0,0,0,.18)"/></svg>
 </template>
 
-<script>const BUILD = "20270101-3";   // ← サイトを更新するたびに変える。見る人のブラウザに古い本が残らないようにする番号
+<script>const BUILD = "20270101-4";   // ← サイトを更新するたびに変える。見る人のブラウザに古い本が残らないようにする番号
 document.write('<script src="library.js?v=' + BUILD + '"><\/script>');</script>
 <script>
 {
@@ -353,7 +353,8 @@ function blockEl(t, s){
  if (t === 'sub') return `<p class="sub">${fmt(s)}</p>`;
  return `<p>${fmt(s)}</p>`;
 }
-const fits = () => mbody.scrollWidth <= mbody.clientWidth + 1;
+// ページに収まっているか：最後の行が、ページの左端からはみ出していないかで判定する（端数の誤差で1行損しないように）
+const fits = () => { const el = mbody.lastElementChild; if (!el) return true; return el.getBoundingClientRect().left >= mbody.getBoundingClientRect().left - 1; };
 
 function paginate(){
  pages = [{cover:true, start:[-1,0]}]; toc = [];
