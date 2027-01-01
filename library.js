@@ -43,7 +43,7 @@ window.LIBRARY = {
     },
     {
       id: "sonogo", shelf: "詩文とコラム",
-      title: "その後の便りとして",
+      title: "その後の便りに",
       edition: "2025年5月〜",
       note: "「ある日の便りに　Ver・3」以後、折に触れて14行に分かち書いた感慨と述志文。順次更新。",
       file: "books/sonogo.js", cover: "#e6e0d0", art: "mountains"
