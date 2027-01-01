@@ -240,7 +240,8 @@ button:disabled{opacity:.35;cursor:default}
 <svg viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="14" width="372" height="532" fill="none" stroke="rgba(0,0,0,.18)"/></svg>
 </template>
 
-<script src="library.js"></script>
+<script>const BUILD = "20270101-2";   // ← サイトを更新するたびに変える。見る人のブラウザに古い本が残らないようにする番号
+document.write('<script src="library.js?v=' + BUILD + '"><\/script>');</script>
 <script>
 {
 const LIB = window.LIBRARY;
@@ -326,7 +327,7 @@ async function loadBook(b){ await loadFile(b); return window.BOOK_DATA[b.id]; }
 function loadFile(b){
  if (window.BOOK_DATA && window.BOOK_DATA[b.id]) return Promise.resolve(window.BOOK_DATA[b.id]);
  return loaded['f-' + b.id] ||= new Promise((ok, ng) => {
-  const s = document.createElement('script'); s.src = b.file;
+  const s = document.createElement('script'); s.src = b.file + '?v=' + BUILD;
   s.onload = () => ok(window.BOOK_DATA[b.id]); s.onerror = ng; document.body.appendChild(s);
  });
 }
