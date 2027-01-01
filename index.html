@@ -51,7 +51,9 @@ button:disabled{opacity:.35;cursor:default}
 .lead p{margin:12px 0 0;color:var(--sub);font-size:16px}
 .sec{display:flex;align-items:baseline;gap:12px;margin:clamp(28px,4vw,44px) 0 22px;font-size:20px;font-weight:700;letter-spacing:.06em}
 .sec span{font-size:14px;font-weight:400;color:var(--sub)}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:44px 36px}
+.grid{list-style:none;margin:0 -8px;padding:8px 8px 18px;display:flex;gap:36px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch}
+.grid>li{flex:0 0 var(--cardw,230px);scroll-snap-align:start}   /* ← --cardw を変えると本1冊の横幅が変わる */
+.grid::-webkit-scrollbar{height:6px}.grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 .card{display:block;color:inherit;text-decoration:none}
 .shnote{margin:-10px 0 22px;color:var(--sub);font-size:15px}
 .empty{margin:0;padding:22px 0;color:var(--sub);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);text-align:center;font-size:15px}
@@ -71,7 +73,7 @@ button:disabled{opacity:.35;cursor:default}
 #about .nw{display:inline-block} /* ← 途中で改行させたくないひとかたまり */
 .foot{margin-top:auto;border-top:1px solid var(--line);background:var(--white)}
 .foot .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font-size:14px;color:var(--sub)}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.card h3{font-size:17px}.card .note{display:none}#about dl{grid-template-columns:minmax(0,1fr)}#about dt{margin-top:8px}}
+@media(max-width:600px){.grid{gap:18px}.grid>li{flex-basis:40vw}.card h3{font-size:16px}.card .note{display:none}#about dl{grid-template-columns:minmax(0,1fr)}#about dt{margin-top:8px}}
 
 /* 本 */
 #reader{height:100%;display:flex;flex-direction:column;overflow:hidden}
@@ -116,7 +118,10 @@ button:disabled{opacity:.35;cursor:default}
 .imgp figcaption{font-size:.8em;color:var(--sub);text-align:center;line-height:1.6}
 .body h1{font-size:1.2em;line-height:1.5;margin:0;margin-block:0 1.8em;font-weight:800}
 .body h2{font-size:1em;line-height:1.8;margin:0;font-weight:700}
-.body h1,.body h2{white-space:pre-wrap}   /* ← 見出しの中の空白（字下げや字あけ）を原稿どおりに出す */
+.body h1,.body h2{white-space:pre-wrap}
+.body h2{margin-block-start:1.8em}   /* ← 小見出しの前の空き（1.8emで1行分） */
+.body h2:first-child,.body h1+h2{margin-block-start:0}
+.body .gap+h2{margin-block-start:.9em}   /* 前に空き行があるときは、足して1行分にする */   /* ← 見出しの中の空白（字下げや字あけ）を原稿どおりに出す */
 .body .sub{color:var(--sub);margin-block-end:1.8em}
 .cover{font-size:inherit}
 .toc a{display:flex;justify-content:space-between;gap:1em;color:inherit;text-decoration:none;line-height:1.75}
@@ -135,6 +140,10 @@ button:disabled{opacity:.35;cursor:default}
 .cvc h3{font-size:calc(var(--ph)*.042)}
 .cvc i{display:block;flex:none;width:1.5px;height:calc(var(--ph)*.12);background:#2a2622;margin:calc(var(--ph)*.01) 0}
 .cvc div{font-size:calc(var(--ph)*.036);font-weight:500}
+ .cv.cl{justify-content:center;align-items:center;padding:0}   /* 模様のない表紙：題名をまん中に大きく */
+.cv.cl h3{font-size:calc(var(--pw)*.17);letter-spacing:.2em}   /* ← .17 を変えると題名の大きさが変わる */
+.cv.cl .s{position:absolute;right:11%;top:11%;margin:0}
+.cv.cl .a{top:auto;bottom:9%}   /* ← 9% を変えると著者名の高さが変わる（小さいほど下） */
 .cv .v{position:absolute;left:11%;top:12%;font-size:calc(var(--pw)*.034);color:var(--sub)}
 .measure{position:fixed;left:-9999px;top:0;width:var(--pw);height:var(--ph);visibility:hidden}
 .panel{position:fixed;inset:0;background:rgba(30,28,24,.35);display:none;z-index:10}
@@ -288,7 +297,7 @@ document.querySelectorAll('#libName, .lead, #about dd, .foot').forEach(phrasify)
 function coverHTML(b){
  const art = $(b.art === 'mountains' ? 'artMountains' : b.art === 'cloth' ? 'artCloth' : 'artPlain').innerHTML;
  if (b.coverStyle === 'center') return `<div class="page cover" style="--cv:${esc(b.cover)}">${art}<div class="cvc"><h3>${esc(b.title)}</h3><i></i><div>${esc(b.subtitle || '')}</div></div></div>`;
- return `<div class="page cover" style="--cv:${esc(b.cover || '#f6f1e4')}">${art}<div class="cv"><h3>${esc(b.coverTitle || b.title).replace(/　+/g, '<br>')}</h3>${b.subtitle ? `<div class="s">${esc(b.subtitle)}</div>` : ''}${b.edition ? `<div class="v">${esc(b.edition)}</div>` : ''}<div class="a">${esc(b.author || LIB.author)}<i>幸</i></div></div></div>`;
+ return `<div class="page cover" style="--cv:${esc(b.cover || '#f6f1e4')}">${art}<div class="cv${b.art === 'cloth' ? ' cl' : ''}"><h3>${esc(b.coverTitle || b.title).replace(/　+/g, '<br>')}</h3>${b.subtitle ? `<div class="s">${esc(b.subtitle)}</div>` : ''}${b.edition ? `<div class="v">${esc(b.edition)}</div>` : ''}<div class="a">${esc(b.author || LIB.author)}<i>幸</i></div></div></div>`;
 }
 
 // ---------- 図書館 ----------
