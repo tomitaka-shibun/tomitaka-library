@@ -361,11 +361,22 @@ function paginate(){
  const open = (bi, off) => { cur = {html:'', sec, start:[bi, off]}; mbody.innerHTML = ''; };
  const flush = () => { if (cur && mbody.innerHTML) { cur.html = mbody.innerHTML; pages.push(cur); } cur = null; };
  const empty = () => !cur || mbody.innerHTML === '';
+ // その作品（次の日付つきの作品の手前まで）が、まるごと今のページに入るかを試しに並べて確かめる
+ const wholeWorkFits = from => {
+  const saved = mbody.innerHTML;
+  for (let j = from; j < blocks.length; j++){
+   const [tj, sj] = blocks[j];
+   if (j > from && (tj === 'h1' || tj === 'toc' || tj === 'img' || (tj === 'h2' && /[0-9０-９]日/.test(sj)))) break;
+   mbody.insertAdjacentHTML('beforeend', blockEl(tj, sj));
+  }
+  const ok = fits(); mbody.innerHTML = saved; return ok;
+ };
+ const onlyTitle = () => [...mbody.children].every(e => e.tagName === 'H1' || e.classList.contains('gap'));   // ページに大見出し（扉の題）しかないときは、次の作品を同じページに続ける
  for (let bi = 0; bi < blocks.length; bi++){
   const [t, s] = blocks[bi];
   if (t === 'toc'){ flush(); pages.push({toc:true, sec:'目次', start:[bi,0]}); continue; }
   if (t === 'img'){ flush(); pages.push({img:s, cap:blocks[bi][2] || '', sec, start:[bi,0]}); continue; }   // 絵は1ページまるごと
-  if (t === 'h2' && NEW_PAGE_PER_WORK && /[0-9０-９]日/.test(s) && !empty()){ flush(); open(bi, 0); }   // 日付つきの作品は新しいページから
+  if (t === 'h2' && NEW_PAGE_PER_WORK && /[0-9０-９]日/.test(s) && !empty() && !(onlyTitle() && wholeWorkFits(bi))){ flush(); open(bi, 0); }   // 日付つきの作品は新しいページから
   if (t === 'h1'){ flush(); sec = s; open(bi, 0); toc.push({lv:1, text:s, page:pages.length}); }
   if (!cur) open(bi, 0);
   if (t === 'gap' && empty()) continue;
